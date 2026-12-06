@@ -3,7 +3,7 @@
   "homepage": "http://seanphilippi.github.io",
   "version": "0.1.0",
   "engines": {
-    "node": ">=18"
+    "node": "24.x"
   },
   "private": true,
   "dependencies": {
@@ -22,10 +22,9 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.22.1",
-    "geoip-lite": "^1.4.2",
+    "geoip-lite": "^2.0.3",
     "jsonwebtoken": "^9.0.3",
     "jwt-decode": "^4.0.0",
-    "moment": "^2.24.0",
     "mongoose": "^8.13.2",
     "nodemon": "^3.1.14",
     "passport": "^0.6.0",

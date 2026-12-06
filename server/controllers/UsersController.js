@@ -34,7 +34,10 @@ exports.registerUser = async (req, res) => {
 
     const { username, email, password } = req.body;
     // grab ip address from req header
-    const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+    const forwardedFor = req.headers['x-forwarded-for'];
+    const ip = forwardedFor
+      ? forwardedFor.split(',').pop().trim()
+      : req.socket.remoteAddress;
     // look up location via ip
     const geo = geoip.lookup(ip);
     // create new user document to be posted to db
