@@ -8,7 +8,6 @@ import data from '@emoji-mart/data';
 import Picker from '@emoji-mart/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Comment from './Comment';
-import moment from 'moment';
 import { postComment, deleteComment } from '../redux/actions';
 import { CommentsSkeleton } from './skeletons/ContentSkeletons';
 import api from '../utils/api/api';
@@ -82,12 +81,17 @@ class Comments extends PureComponent {
     const { plainText } = this.state;
     event.preventDefault();
     let newComment;
+    const postDate = new Date().toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    });
 
     if (plainText.length && history.location.pathname.includes('/profile')) {
       newComment = {
         username: match.params.username || username,
         author: username,
-        post_date: moment().format('LL'),
+        post_date: postDate,
         text: plainText,
       };
     }
@@ -96,7 +100,7 @@ class Comments extends PureComponent {
       newComment = {
         movie_id: location.state.movie.id,
         author: username,
-        post_date: moment().format('LL'),
+        post_date: postDate,
         text: plainText,
       };
     }
@@ -108,7 +112,7 @@ class Comments extends PureComponent {
       newComment = {
         top_movies_list: true,
         author: username,
-        post_date: moment().format('LL'),
+        post_date: postDate,
         text: plainText,
       };
     }

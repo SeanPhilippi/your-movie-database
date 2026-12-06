@@ -14,7 +14,7 @@ const DragHandle = sortableHandle(({ sortIndex }) => {
         alt='grip handle'
         style={{ width: '.4rem', height: '1.2rem' }}
         src={img}
-      ></img>
+      />
       <div className='text-right'>
         <span className='number'>{sortIndex + 1}</span>
       </div>
