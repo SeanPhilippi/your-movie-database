@@ -58,6 +58,5 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, err => {
-  // eslint-disable-next-line no-unused-expressions
   err ? console.log(err) : console.log(`Server started on port ${PORT}`);
 });

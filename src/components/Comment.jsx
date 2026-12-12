@@ -44,7 +44,6 @@ const Comment = ({
 }) => (
   <div className='border my-1 px-2 py-1 d-flex flex-column'>
     <div>
-      {/* eslint-disable-next-line */}
       <Link to={`/profile${author === user.username ? '' : `/${author}`}`}>
         {author}
       </Link>{' '}

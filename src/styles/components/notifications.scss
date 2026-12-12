@@ -1,3 +1,5 @@
+@use '../base/settings' as *;
+
 .notification-bell {
   position: relative;
   display: flex;

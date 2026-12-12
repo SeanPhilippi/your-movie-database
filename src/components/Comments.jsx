@@ -159,6 +159,10 @@ class Comments extends PureComponent {
       ? (match.params.username || user.username)
       : null;
 
+    if (!comments.length) {
+      return null;
+    }
+
     return (
       <div className='comment-list'>
         {comments.map(comment => (

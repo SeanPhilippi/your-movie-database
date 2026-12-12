@@ -58,54 +58,56 @@ class MoviePage extends PureComponent {
     } = this.props;
 
     return (
-      <div className='d-flex border-0 justify-content-center' style={{ flex: '1 1'}}>
-        <div className='bg-light2 inner-container-movie mt-4'>
-          {/* Left Column */}
-          <div className='left-col bg-white pb-3 pb-md-0'>
-            <div className='px-4 pt-2 pt-md-4 w-100'>
-              <CardWrapper
-                icon='film'
-                rotate={-5}
-                title='Movie Details'
-                color='tan'
-                marginTopVal='0'
-              >
-                <MovieDetails
-                  isLoading={movieDetailsLoading}
-                  movie={movie}
-                  handleAdd={() => this.handleAdd(movie, true)}
-                />
-                <MovieStats isLoading={movieStatsLoading} stats={stats} />
-                {/* Review Box */}
+      <div className='grid-container bg-light2 vw-95 w-md-100 mx-auto'>
+        {/* Left Column */}
+        <div className='bg-white pb-3 pb-md-0'>
+          <div className='px-4 pt-2 pt-md-4 w-100'>
+            <CardWrapper
+              icon='film'
+              rotate={-5}
+              title='Movie Details'
+              color='tan'
+              marginTopVal='0'
+            >
+              <MovieDetails
+                isLoading={movieDetailsLoading}
+                movie={movie}
+                handleAdd={() => this.handleAdd(movie, true)}
+              />
+              <MovieStats isLoading={movieStatsLoading} stats={stats} />
+              {/* Review Box */}
+              <div>
+                <div className='font-weight-bold mt-2'>Reviews</div>
+                <div>Currently there are no reviews for this movie.</div>
                 <div>
-                  <div className='font-weight-bold mt-2'>Reviews</div>
-                  <div>Currently there are no reviews for this movie.</div>
-                  <div>
-                    <FontAwesomeIcon icon='chevron-right' /> &nbsp;
-                    <a href='/reviews'>Click here to add a review.</a>
-                  </div>
+                  <FontAwesomeIcon icon='chevron-right' /> &nbsp;
+                  <a href='/reviews'>Click here to add a review.</a>
                 </div>
-              </CardWrapper>
-              {/* -------Rankings------- */}
-              <CardWrapper icon='vote-yea' title='Rankings' color='tan'>
-                <Rankings
-                  isLoading={movieStatsLoading}
-                  title={title}
-                  voters={voters}
-                />
-              </CardWrapper>
-            </div>
+              </div>
+            </CardWrapper>
+            {/* -------Rankings------- */}
+            <CardWrapper icon='vote-yea' title='Rankings' color='tan'>
+              <Rankings
+                isLoading={movieStatsLoading}
+                title={title}
+                voters={voters}
+              />
+            </CardWrapper>
           </div>
-          {/* Right Column */}
-          <div className='right-col'>
-            <div className='m-4'>
-              <CardWrapper icon='comments' title='comments' color='white' fill>
-                <Comments
-                  comments={comments}
-                />
-              </CardWrapper>
-            </div>
-          </div>
+        </div>
+        {/* Right Column */}
+        <div className='m-4 comments-column'>
+          <CardWrapper
+            icon='comments'
+            title='comments'
+            color='white'
+            marginTopVal='0'
+            fill
+          >
+            <Comments
+              comments={comments}
+            />
+          </CardWrapper>
         </div>
       </div>
     );

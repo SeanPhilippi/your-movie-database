@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use '../base/settings' as *;
+
 .movie-search-container {
 
 }
@@ -27,7 +30,7 @@
 }
 
 .movie-search-input-focused {
-  background-color: lighten($light2, 10);
+  background-color: color.adjust($light2, $lightness: 10%);
   border-top: 1px solid black;
 }
 
@@ -43,7 +46,7 @@
 
 // movie search result item
 .movie-result-item {
-  background-color: lighten($light2, 10);
+  background-color: color.adjust($light2, $lightness: 10%);
   display: flex;
   align-items: center;
   font-size: 1rem;

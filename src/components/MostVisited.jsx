@@ -7,7 +7,7 @@ import { MostVisitedSkeleton } from './skeletons/HomeSkeletons';
 const MostVisited = ({ mostVisited, mostVisitedLoading, user, num, fullPage, fetchMostVisited }) => {
   useEffect(() => {
     fetchMostVisited(num);
-  }, []);
+  }, [fetchMostVisited, num]);
 
   if (mostVisitedLoading) {
     return <MostVisitedSkeleton count={num} />;

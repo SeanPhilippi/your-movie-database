@@ -6,7 +6,7 @@ import * as actionCreators from './actions';
 
 const composeEnhancers = composeWithDevTools({
   actionCreators,
-  trace: process.env.NODE_ENV !== 'production',
+  trace: import.meta.env.DEV,
   // traceLimit: 25,
 });
 

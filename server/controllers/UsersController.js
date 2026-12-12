@@ -265,7 +265,7 @@ exports.searchUsers = async (req, res) => {
       username: { $regex: new RegExp(query, 'i') },
     }).select('username').limit(10);
     res.json(users.map(user => ({ id: user.username, display: user.username })));
-  } catch (err) {
+  } catch {
     res.status(400).json({ error: 'Search failed' });
   }
 };

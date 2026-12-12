@@ -1,3 +1,5 @@
+@use '../base/settings' as *;
+
 .settings-account-row {
   display: flex;
   justify-content: space-between;
