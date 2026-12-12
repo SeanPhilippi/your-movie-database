@@ -4,7 +4,7 @@ import axios from 'axios';
 import SearchResult from './SearchResult';
 import debounce from '../utils/helpers/debounce.js';
 import removeDupes from '../utils/helpers/removeDupes.js';
-const similar = require('string-similarity');
+import similar from 'string-similarity';
 
 class MovieSearch extends PureComponent {
   state = {

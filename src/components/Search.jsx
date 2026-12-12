@@ -7,7 +7,7 @@ import { withRouter } from 'react-router-dom';
 import { addToList } from '../redux/actions';
 import debounce from '../utils/helpers/debounce.js';
 import removeDupes from '../utils/helpers/removeDupes.js';
-const similar = require('string-similarity');
+import similar from 'string-similarity';
 
 class Search extends PureComponent {
   state = {
@@ -73,8 +73,13 @@ class Search extends PureComponent {
     this.setState(() => ({ searchText: '' }));
   };
 
+  componentWillUnmount() {
+    clearTimeout(this.focusTimer);
+  }
+
   handleFocus = (bool, time = 0) => {
-    setTimeout(() => {
+    clearTimeout(this.focusTimer);
+    this.focusTimer = setTimeout(() => {
       this.setState({ allowResults: bool });
     }, time);
   };

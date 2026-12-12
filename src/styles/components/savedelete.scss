@@ -1,3 +1,5 @@
+@use '../base/settings' as *;
+
 .save-delete {
   display: flex;
   justify-content: flex-end;
