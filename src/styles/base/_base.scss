@@ -1,11 +1,12 @@
 @use './settings' as *;
 
+// scales with viewport width: 13.2px at 1375px wide and up, down to 8px
 html {
-  font-size: 13.2px;
+  font-size: clamp(8px, 0.96vw, 13.2px);
   overflow-y: scroll;
 }
 
-@media only screen and (max-width:991px) {
+@media only screen and (max-width: 600px) {
   html {
     font-size: 11px;
   }
