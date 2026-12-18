@@ -362,7 +362,7 @@ export const fetchListData = (username, isAuthUser) => (dispatch, getState) => {
 
 export const fetchTopMoviesList = () => dispatch => {
   dispatch(setTopMoviesLoading(true));
-  api.movies.get.topMoviesList().then(({ data }) => {
+  return api.movies.get.topMoviesList().then(({ data }) => {
     // filter movies without points
     const filteredMovies = data.filter(movie => movie.points);
     dispatch(setTopMoviesList(filteredMovies));
@@ -518,6 +518,9 @@ export const fetchMovieStats = (movie, update) => async (
   dispatch,
   getState
 ) => {
+  if (!getState().topMoviesList.length) {
+    await dispatch(fetchTopMoviesList());
+  }
   const { topMoviesList } = getState();
   // if movie is an object (single movie)
   if (!movie.length) {

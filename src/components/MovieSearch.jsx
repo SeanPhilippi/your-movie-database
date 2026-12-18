@@ -4,6 +4,7 @@ import axios from 'axios';
 import SearchResult from './SearchResult';
 import debounce from '../utils/helpers/debounce.js';
 import removeDupes from '../utils/helpers/removeDupes.js';
+import moviePath from '../utils/helpers/moviePath';
 import similar from 'string-similarity';
 
 class MovieSearch extends PureComponent {
@@ -85,15 +86,8 @@ class MovieSearch extends PureComponent {
       history,
     } = this.props;
 
-    const remappedMovie = {
-      title: movie.Title,
-      year: movie.Year,
-      id: movie.imdbID,
-    };
-
     history.push(
-      `/movies/${movie.Title.split(' ').concat([movie.Year]).join('-')}`,
-      { movie: remappedMovie }
+      moviePath({ id: movie.imdbID, title: movie.Title, year: movie.Year })
     );
 
     this.clear();

@@ -76,7 +76,6 @@ class Comments extends PureComponent {
       user: { username },
       match,
       history,
-      location,
     } = this.props;
     const { plainText } = this.state;
     event.preventDefault();
@@ -98,7 +97,7 @@ class Comments extends PureComponent {
 
     if (plainText.length && history.location.pathname.includes('/movies')) {
       newComment = {
-        movie_id: location.state.movie.id,
+        movie_id: match.params.id,
         author: username,
         post_date: postDate,
         text: plainText,

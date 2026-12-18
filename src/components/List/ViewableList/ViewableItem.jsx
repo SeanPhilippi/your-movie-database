@@ -4,6 +4,7 @@ import { Link, withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 import imdbLogo from '../../../images/imdb-logo.gif';
 import plusIcon from '../../../images/plus.png';
+import moviePath from '../../../utils/helpers/moviePath';
 
 const ViewableItem = ({
   movie: { title, director, year, points, id },
@@ -36,10 +37,7 @@ const ViewableItem = ({
         className='viewable-item-title text-truncate'
       >
         <Link
-          to={{
-            pathname: `/movies/${title.concat('-', year).split(' ').join('-')}`,
-            state: { movie },
-          }}
+          to={moviePath(movie)}
         >
           {title}&nbsp;
         </Link>

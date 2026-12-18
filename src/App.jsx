@@ -69,7 +69,7 @@ class App extends PureComponent {
           <Route exact path='/most-visited' component={MostVisitedPage} />
           <Route exact path='/reviews' component={UnderConstruction} />
           <Route exact path='/new-registers' component={NewRegisters} />
-          <Route path='/movies' component={MoviePage} />
+          <Route exact path='/movies/:id(tt\d+)/:slug?' component={MoviePage} />
           <Route render={this.pageNotFound} />
         </Switch>
         <Footer />

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { sortableElement } from 'react-sortable-hoc';
 import DragHandle from './DragHandle';
+import moviePath from '../../../utils/helpers/moviePath';
 
 const SortableItem = sortableElement(({ movie, sortIndex, deleteMovie }) => {
   const { id, title, director, year } = movie;
@@ -18,13 +19,7 @@ const SortableItem = sortableElement(({ movie, sortIndex, deleteMovie }) => {
           >
             <Link
               className='movie-link'
-              to={{
-                pathname: `/movies/${title
-                  .concat('-', year)
-                  .split(' ')
-                  .join('-')}`,
-                state: { movie },
-              }}
+              to={moviePath(movie)}
             >
               {title}&nbsp;
             </Link>

@@ -18,23 +18,21 @@ import {
 
 class MoviePage extends PureComponent {
   componentDidMount() {
-    const { movie } = this.props.location.state;
-    this.fetchData(movie);
+    this.fetchData(this.props.match.params.id);
   }
 
   componentDidUpdate(prevProps) {
-    const movie = this.props.location.state && this.props.location.state.movie;
-    const prevMovie = prevProps.location.state && prevProps.location.state.movie;
-    if (movie && (!prevMovie || prevMovie.id !== movie.id)) {
-      this.fetchData(movie);
+    const { id } = this.props.match.params;
+    if (id !== prevProps.match.params.id) {
+      this.fetchData(id);
     }
   }
 
-  fetchData = movie => {
+  fetchData = id => {
     const { fetchMovieComments, fetchMovie, fetchMovieStats } = this.props;
-    fetchMovie(movie.id);
-    fetchMovieComments(movie.id);
-    fetchMovieStats(movie, false);
+    fetchMovie(id);
+    fetchMovieComments(id);
+    fetchMovieStats({ id }, false);
   };
 
   handleAdd = (movie, post) => {
@@ -116,21 +114,11 @@ class MoviePage extends PureComponent {
 
 MoviePage.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
-  location: PropTypes.shape({
-    state: PropTypes.shape({
-      movie: PropTypes.shape({
-        averageRanking: PropTypes.number,
-        director: PropTypes.string,
-        id: PropTypes.string,
-        overallRanking: PropTypes.number,
-        points: PropTypes.number,
-        title: PropTypes.string,
-        year: PropTypes.string,
-        __v: PropTypes.number,
-        _id: PropTypes.string,
-      }),
-    }),
-  }),
+  match: PropTypes.shape({
+    params: PropTypes.shape({
+      id: PropTypes.string.isRequired,
+    }).isRequired,
+  }).isRequired,
   movie: PropTypes.shape({
     title: PropTypes.string,
   }),
