@@ -49,6 +49,7 @@
   },
   "scripts": {
     "start": "vite",
+    "preboth": "lsof -ti :4300 | xargs kill -9 2>/dev/null || true",
     "both": "concurrently --kill-others \"vite\" \"nodemon server/server.js\"",
     "preserver": "lsof -ti :4300 | xargs kill -9 2>/dev/null || true",
     "server": "nodemon server/server.js",
